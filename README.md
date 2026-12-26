@@ -13,7 +13,7 @@ Run the **offline analytical simulation** using only Python 3.10+ (or run `bash 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e . --no-build-isolation
+python -m pip install -e .
 rebeca-sim --input examples/persistent_hazard.json --out results/demo
 xdg-open results/demo/simulation.html
 ```
@@ -30,6 +30,45 @@ Try other environments using `examples/temporary_hazard.json` or `examples/two_h
 
 **Scientific scope:** This is a deterministic replay of a point-grid, integer-time model with an analytical oracle, **not an RMC run**, a PyBullet physics simulation, or a robot-safety certificate. Obstacles are supplied to this example **before** planning; sensor discovery, physical motion and reactive stop/replan are separate experiments. For actual RMC validation use `rebeca-plan --rmc ...` as explained below. The simulation's `naive` and `guided` figures count analytical oracle evaluations, **not RMC model-checker executions**.
 
+## Three richer research examples — timed, moving, and discovered obstacles
+
+The basic browser demo above uses **Python's analytical collision oracle** and
+never calls RMC. The project also includes a three-scenario showcase that can
+**optionally perform real RMC model checking**, saving the generated `.rebeca`
+models and their `out.xml` verdicts.
+
+```bash
+# Hardware-free animations (no RMC, Java, or ROS needed)
+python -m rebeca_planner.showcases --out results/showcases
+xdg-open results/showcases/index.html
+
+# Same examples with real Timed Rebeca model checking on Ubuntu
+RMC="$HOME/Research/Formal_Methods/Rebeca/Tools/RMC/rmc-2.15.jar"
+python -m rebeca_planner.showcases --out results/showcases_rmc --rmc "$RMC"
+xdg-open results/showcases_rmc/index.html
+```
+
+- **Known timed hazard:** fixed cell occupied during ticks 2–4; RMC can check
+  the candidate model and report counterexamples.
+- **Moving timed hazard:** a synthetic obstruction travels through successive
+  *preknown* timed cells; animation shows its changing location.
+- **Discovered hazard:** a scripted observation at tick 1 causes hold, model
+  regeneration, and replanning. The two candidate models may be individually
+  verified with RMC; **the end-to-end reactive protocol is not verified**.
+
+See [full instructions and limitations](examples/SHOWCASES.md). An animated
+browser trajectory is never by itself an RMC certificate.
+
+| Timed moving obstruction (tick 3) | Newly discovered obstruction (updated model) |
+| --- | --- |
+| ![Preknown moving timed hazard](docs/assets/showcase_moving.svg) | ![Updated model after scripted obstacle discovery](docs/assets/showcase_discovery.svg) |
+
+These are actual static snapshots from the Python visualizer, not RMC or robot screenshots.
+
+The repository also includes [an unsafe and a safe generated Timed Rebeca
+model](examples/generated_rebeca/) and the RMC safety property so visitors
+can inspect the formal actor models directly, even before installing RMC.
+
 ## What the repository contains
 
 ```text
@@ -40,6 +79,7 @@ src/rebeca_planner/
   rmc.py         # compile/check RMC models; collisionFree assertion
   cli.py         # JSON-driven model checker interface
   simulation.py  # Hardware-free interactive browser replay and CSV results
+  showcases.py   # Three synthetic examples, optionally checked using real RMC
 configs/format_example.json
 examples/*.json
 docs/assets/demo_animation.gif
@@ -56,7 +96,7 @@ The core is not a generic Timed Rebeca front-end, a ROS node, a simulator, or a 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e . --no-build-isolation
+python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 

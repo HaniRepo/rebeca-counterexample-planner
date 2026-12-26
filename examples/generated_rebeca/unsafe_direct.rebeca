@@ -1,0 +1,81 @@
+// Day 10 — parametric extension of Day 7's unified nondeterministic model.
+// CASE temporary_hazard, N=5, route=direct, wait=0.
+// Only SECOND command has varying ds/da; remaining command intervals fixed 1.
+// Nondeterminism ?(0,1,2) and ?(0,1) is internal to this ONE model.
+// TERMINAL LOOP IS INSTANTANEOUS/ZENO: SAFETY ABSTRACTION ONLY.
+// Collision checks cover each half-open residence [previous move, current move).
+// Goal is checked at arrival; no post-goal parking guarantee.
+reactiveclass ObstacleField(32) {
+    knownrebecs { Robot robot; }
+    statevars { boolean unsafe; int checkedSteps; int lastCheckedTime; }
+    ObstacleField() { unsafe = false; checkedSteps = 0; lastCheckedTime = -1; }
+    // Checks new-cell arrival AND occupancy of previous cell until departure.
+    // Integer-time hazard windows are inclusive. Residence is [prevTime,actualMoveTime).
+    msgsrv checkPosition(int x, int y, int step, int actualMoveTime,
+                          int prevX, int prevY, int prevTime) {
+        checkedSteps = checkedSteps + 1;
+        lastCheckedTime = actualMoveTime;
+        if (((x == 2 && y == 2 && actualMoveTime >= 2 && actualMoveTime <= 4)) || ((prevX == 2 && prevY == 2 && prevTime <= 4 && actualMoveTime > 2))) { unsafe = true; }
+        robot.checked(step);
+    }
+}
+reactiveclass Robot(32) {
+    knownrebecs { ObstacleField field; Sensor sensor; }
+    statevars { int x; int y; int lastStep; int lastMoveTime;
+                int prevX; int prevY; int prevMoveTime;
+                int checksAcknowledged; boolean done; }
+    Robot() {
+        x = 0; y = 2; lastStep = 0; lastMoveTime = 0;
+        prevX = 0; prevY = 2; prevMoveTime = 0;
+        checksAcknowledged = 0; done = false;
+        self.move(1) after(1);
+    }
+    msgsrv move(int step) {
+        prevX = x; prevY = y; prevMoveTime = lastMoveTime;
+        if (step == 1) { x = 1; y = 2; }
+        if (step == 2) { x = 2; y = 2; }
+        if (step == 3) { x = 3; y = 2; }
+        if (step == 4) { x = 4; y = 2; }
+        lastStep = step;
+        lastMoveTime = now;
+        field.checkPosition(x, y, step, now, prevX, prevY, prevMoveTime);
+        if (step == 1) { sensor.sample(); }
+        if (step > 1 && step < 4) { self.move(step + 1) after(1); }
+    }
+    msgsrv proceed() { self.move(2); }
+    msgsrv checked(int step) {
+        checksAcknowledged = checksAcknowledged + 1;
+        if (checksAcknowledged == 4 && lastStep == 4
+                && x == 4 && y == 2) {
+            done = true;
+            self.terminalLoop() after(1);
+        }
+    }
+    msgsrv terminalLoop() {
+        if (done) { self.terminalLoop(); }
+    }
+}
+reactiveclass Controller(16) {
+    knownrebecs { Robot robot; }
+    statevars { int chosenDa; boolean probeHit; }
+    Controller() { chosenDa = -1; probeHit = false; }
+    msgsrv observation(int observedAt, boolean wasFree, int observedDs) {
+        chosenDa = ?(0, 1);
+        if (wasFree) { robot.proceed() after(chosenDa + 0); }
+    }
+}
+reactiveclass Sensor(16) {
+    knownrebecs { Controller controller; }
+    statevars { int chosenDs; }
+    Sensor() { chosenDs = -1; }
+    msgsrv sample() {
+        chosenDs = ?(0, 1, 2);
+        controller.observation(now, true, chosenDs) after(1 + chosenDs);
+    }
+}
+main {
+    ObstacleField field(robot):();
+    Robot robot(field, sensor):();
+    Controller controller(robot):();
+    Sensor sensor(controller):();
+}

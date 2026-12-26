@@ -1,3 +1,7 @@
+**Want actual Timed Rebeca / RMC checks or staged discovery?** Run the three new
+[research showcases](SHOWCASES.md), which can optionally invoke RMC and save
+actual generated `.rebeca` models and `out.xml` reports.
+
 # Synthetic planning examples (offline)
 
 These are discrete-grid **analytical simulation** inputs, not ROS sensor captures, PyBullet experiments or RMC model-checking evidence. Use them to reproduce a browser animation on any machine with Python 3.10+ and the local package installed.
