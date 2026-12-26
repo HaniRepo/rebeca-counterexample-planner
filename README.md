@@ -36,7 +36,15 @@ rebeca-dashboard --rmc "$RMC"
 **Inside the dashboard:** select a scenario → click **Next model →** to inspect saved model revisions → click **Guided search (RMC)** to generate and check candidate plans → select a candidate stage → open **Why this step?**, **Changes from previous**, or **Counterexample / learned cut**. **Play** only replays the selected candidate; it does not search for a different path.
 
 [**Full dashboard walkthrough →**](docs/INTERACTIVE_DASHBOARD.md)
+Windows
 
+The planner also supports a Windows installation workflow:
+
+Native Windows (experimental): Run the Python planner, graphical simulations, and interactive dashboard without robotics hardware. Native Windows compatibility has not yet been fully validated.
+
+Windows + WSL2 (recommended for formal verification): Run the complete Timed Rebeca / RMC workflow inside Ubuntu using Windows Subsystem for Linux.
+
+For PowerShell installation commands, WSL2 setup, and troubleshooting, see the Windows Installation Guide.
 ## Three demonstration scenarios
 
 | A · Timed hazards and multiple waits | B · Preknown moving timed hazard | C · Obstacle discovery and repair |
