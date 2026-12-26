@@ -1,8 +1,34 @@
 # Counterexample-guided spatial–temporal planning with Timed Rebeca
 
-**Research software · bounded formal model · no robot/case-study code in this repository.**
+**Research software · bounded formal model · self-contained synthetic examples · no robot/hardware code.**
 
 This repository packages the audited algorithmic core of a counterexample-guided planner into importable Python modules. A candidate is a finite grid route plus an integer wait. Python generates a Timed Rebeca safety model, invokes RMC 2.15, validates the XML result, and derives **route-scoped waiting-time exclusions** from collision counterexamples. A conclusive `satisfied` verdict is required before reporting a verified candidate.
+
+## Watch the planner in a browser (no hardware, no RMC)
+
+![Animated demonstration: unsafe straight route vs safe detour](docs/assets/demo_animation.gif)
+
+Run the **offline analytical simulation** using only Python 3.10+ (or run `bash scripts/run_demo.sh` after installation):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . --no-build-isolation
+rebeca-sim --input examples/persistent_hazard.json --out results/demo
+xdg-open results/demo/simulation.html
+```
+
+In the browser you can **Play / Pause**, scrub through discrete time, and switch between the original straight-line route and the planner-selected safe route. Timed obstacle cells change color as their occupancy windows start/end. The script generates:
+
+- `simulation.html` — offline interactive animated grid, no server or JavaScript libraries needed;
+- `simulation.svg` — reproducible static graphic;
+- `simulation.json` — complete inputs, traces, learned cuts, candidate choices;
+- `trajectory.csv` — tick-by-tick position and collision status;
+- `comparison.csv` — naive vs counterexample-guided *analytical* evaluation counts.
+
+Try other environments using `examples/temporary_hazard.json` or `examples/two_hazards.json`. See [the example inputs and expected results](examples/README.md). To change obstacle locations and windows, edit a copy of the JSON; no ROS 2 or physics engine is required. `--ds 1 --da 0` sets the delay realization shown in the replay (the analytical planner still considers **all** modeled delay choices).
+
+**Scientific scope:** This is a deterministic replay of a point-grid, integer-time model with an analytical oracle, **not an RMC run**, a PyBullet physics simulation, or a robot-safety certificate. Obstacles are supplied to this example **before** planning; sensor discovery, physical motion and reactive stop/replan are separate experiments. For actual RMC validation use `rebeca-plan --rmc ...` as explained below. The simulation's `naive` and `guided` figures count analytical oracle evaluations, **not RMC model-checker executions**.
 
 ## What the repository contains
 
@@ -12,12 +38,15 @@ src/rebeca_planner/
                  # oracle, trace parsing, learned cuts, candidate search
   grid.py        # bounded loop-free A*-ordered route enumeration
   rmc.py         # compile/check RMC models; collisionFree assertion
-  cli.py         # JSON-driven command-line interface
+  cli.py         # JSON-driven model checker interface
+  simulation.py  # Hardware-free interactive browser replay and CSV results
 configs/format_example.json
+examples/*.json
+docs/assets/demo_animation.gif
 specs/           # reserved for future non-robot case study extensions
 scripts/        # small research audit utilities
 tests/          # offline regression tests
- docs/FORMAL_SCOPE.md
+docs/FORMAL_SCOPE.md
 ```
 
 The core is not a generic Timed Rebeca front-end, a ROS node, a simulator, or a code generator for arbitrary autonomous systems. See [formal scope](docs/FORMAL_SCOPE.md) for precise modeling assumptions.

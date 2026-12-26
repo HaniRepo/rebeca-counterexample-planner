@@ -1,0 +1,9 @@
+{
+  "name": "temporary_hazard",
+  "grid_size": 5,
+  "max_routes": 12,
+  "max_wait": 4,
+  "hazards": [
+    {"x": 2, "y": 2, "start": 2, "end": 4}
+  ]
+}
