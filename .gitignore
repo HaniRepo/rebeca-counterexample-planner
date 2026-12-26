@@ -16,3 +16,6 @@ executable
 *.zip
 robot_config.json
 approved_plan.json
+
+# Preserve public, sanitized RMC evidence while excluding generated XML files elsewhere.
+!examples/formal_evidence/archived_rmc/*/out.xml

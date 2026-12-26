@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-label="Timed Rebeca model verification before and after obstacle discovery: initial satisfies, direct and first alternative fail, safe detour satisfies">
+<rect width="1100" height="430" rx="20" fill="#eef3f8"/>
+<rect x="25" y="22" width="1050" height="386" rx="17" fill="white" stroke="#d5e0ec"/>
+<text x="52" y="61" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#17304e">Timed Rebeca — model checking evidence</text>
+<text x="52" y="89" font-family="Arial,sans-serif" font-size="14" fill="#56687f">Source models and RMC 2.15 XML from the archived reproducible experiment</text>
+<g font-family="Arial,sans-serif">
+  <rect x="52" y="121" width="235" height="151" rx="12" fill="#f2f7fb" stroke="#cfdce8"/>
+  <text x="68" y="150" font-size="15" font-weight="bold" fill="#17304e">Before observation</text>
+  <text x="68" y="176" font-size="13" fill="#607590">No known hazards</text>
+  <text x="68" y="208" font-size="17" font-weight="bold" fill="#238264">SATISFIED</text>
+  <text x="68" y="248" font-size="15" fill="#263a50">79 states · 91 transitions</text>
+  <rect x="302" y="121" width="235" height="151" rx="12" fill="#fff7f4" stroke="#ead6c9"/>
+  <text x="318" y="150" font-size="15" font-weight="bold" fill="#17304e">After: direct</text>
+  <text x="318" y="176" font-size="13" fill="#607590">Cell (2,2), ticks 2–4</text>
+  <text x="318" y="208" font-size="17" font-weight="bold" fill="#b94c36">ASSERTION FAILED</text>
+  <text x="318" y="248" font-size="15" fill="#263a50">18 states · 24 transitions</text>
+  <rect x="552" y="121" width="235" height="151" rx="12" fill="#fff7f4" stroke="#ead6c9"/>
+  <text x="568" y="150" font-size="15" font-weight="bold" fill="#17304e">First alternative</text>
+  <text x="568" y="176" font-size="13" fill="#607590">Counterexample found</text>
+  <text x="568" y="208" font-size="17" font-weight="bold" fill="#b94c36">ASSERTION FAILED</text>
+  <text x="568" y="248" font-size="15" fill="#263a50">43 states · 49 transitions</text>
+  <rect x="802" y="121" width="248" height="151" rx="12" fill="#f0faf6" stroke="#b9dacb"/>
+  <text x="818" y="150" font-size="15" font-weight="bold" fill="#17304e">Verified detour</text>
+  <text x="818" y="176" font-size="13" fill="#607590">auto_02_wait0</text>
+  <text x="818" y="208" font-size="17" font-weight="bold" fill="#238264">SATISFIED</text>
+  <text x="818" y="248" font-size="15" fill="#263a50">115 states · 127 transitions</text>
+  <text x="55" y="313" font-size="15" font-weight="bold" fill="#17304e">Model update:</text>
+  <text x="205" y="313" font-size="15" fill="#344d65">ObstacleField: (false)  →  (x == 2 &amp;&amp; y == 2 &amp;&amp; actualMoveTime >= 2 &amp;&amp; actualMoveTime &lt;= 4)</text>
+  <line x1="55" y1="336" x2="1046" y2="336" stroke="#e1e9f1"/>
+  <text x="55" y="361" font-size="15" font-weight="bold" fill="#17304e">Archived RMC:</text>
+  <text x="205" y="361" font-size="15" fill="#344d65">3 post-observation checks, 2 certified skips</text>
+  <text x="55" y="385" font-size="12" fill="#62758a">Separate candidate models; no verified live sensing or stop/resume protocol.</text>
+</g></svg>

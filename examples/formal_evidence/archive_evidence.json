@@ -1,0 +1,151 @@
+{
+  "provenance": {
+    "source": "Author-supplied successful Day 12 RMC 2.15 temporary-obstacle run, 26 Dec 2026",
+    "source_archive_sha256": "55818efd516fee3fd5ae142aeb2130ccddcdf0c761008b19863cf9836958b3e7",
+    "source_archive_member_root": "proof_final_temporary/temporary/",
+    "important": "An archived checker run; fresh RMC results require local execution of this repository."
+  },
+  "archived_models": {
+    "before": {
+      "candidate": "direct_wait0",
+      "hazards": [],
+      "case_name": "initial_incomplete_knowledge",
+      "result": "satisfied",
+      "states": 79,
+      "transitions": 91,
+      "model_sha256": "6e80bffb12f1aa11ccb742c3072fa2d4a6b303142b7452a0a3deea7691c1dc1e",
+      "xml_sha256": "5f5ddeb93326a6dca1d457ce18b63e131cfb185880d2906323d934e174bb0884",
+      "model_matches_current_generator": true,
+      "witness": null
+    },
+    "after_direct": {
+      "candidate": "direct_wait0",
+      "hazards": [
+        {
+          "x": 2,
+          "y": 2,
+          "start": 2,
+          "end": 4
+        }
+      ],
+      "case_name": "world_temporary",
+      "result": "assertion failed",
+      "states": 18,
+      "transitions": 24,
+      "model_sha256": "69488d1b3da9e38ee1afd005aee835ec1fb2d6b65fea884d70d2cb3a9cd73e47",
+      "xml_sha256": "43a11837b578516b095338158e498baab4843a71caf0fdef77673ca426833f32",
+      "model_matches_current_generator": true,
+      "witness": {
+        "kind": "arrival",
+        "failure_position": [
+          2,
+          2
+        ],
+        "failure_step": 2,
+        "failure_move_time": 2,
+        "chosen_ds": 0,
+        "chosen_da": 0,
+        "raw_chosen_ds": 0,
+        "raw_chosen_da": 0,
+        "hazard": {
+          "x": 2,
+          "y": 2,
+          "start": 2,
+          "end": 4
+        }
+      },
+      "derived_certified_cut": {
+        "route": "direct",
+        "min_wait": 0,
+        "max_wait": 2
+      }
+    },
+    "after_alternative": {
+      "candidate": "auto_01_wait0",
+      "hazards": [
+        {
+          "x": 2,
+          "y": 2,
+          "start": 2,
+          "end": 4
+        }
+      ],
+      "case_name": "world_temporary",
+      "result": "assertion failed",
+      "states": 43,
+      "transitions": 49,
+      "model_sha256": "1b0b24eab87106d3783d1b47f2dbf075068e3798c4dd784c448bdb0daf6fc745",
+      "xml_sha256": "5fc717997d9505897280e9cd2a94bc4188df1dc4e3c56efd73d7822ccb70c9e2",
+      "model_matches_current_generator": true,
+      "witness": {
+        "kind": "arrival",
+        "failure_position": [
+          2,
+          2
+        ],
+        "failure_step": 4,
+        "failure_move_time": 4,
+        "chosen_ds": 0,
+        "chosen_da": 0,
+        "raw_chosen_ds": 0,
+        "raw_chosen_da": 0,
+        "hazard": {
+          "x": 2,
+          "y": 2,
+          "start": 2,
+          "end": 4
+        }
+      },
+      "derived_certified_cut": {
+        "route": "auto_01",
+        "min_wait": 0,
+        "max_wait": 0
+      }
+    },
+    "after_detour": {
+      "candidate": "auto_02_wait0",
+      "hazards": [
+        {
+          "x": 2,
+          "y": 2,
+          "start": 2,
+          "end": 4
+        }
+      ],
+      "case_name": "world_temporary",
+      "result": "satisfied",
+      "states": 115,
+      "transitions": 127,
+      "model_sha256": "54f125936e8f5e76fcfb09836c0415796b77a5c59de75fd21f1c5f43a913b1a4",
+      "xml_sha256": "b278c46d6e6d562ed22d3b17a8ac5f516d0d48c06291fce48ba8efa81131cab2",
+      "model_matches_current_generator": true,
+      "witness": null
+    }
+  },
+  "archived_guided_search": {
+    "rmc_checks": 3,
+    "certified_pruned_candidates": 2,
+    "rejected_checked_candidates": 2,
+    "states_sum": 176,
+    "transitions_sum": 200,
+    "chosen_plan": {
+      "route": "auto_02",
+      "wait": 0,
+      "moves": 6,
+      "worst_case_goal_tick": 9
+    },
+    "learned_cuts": [
+      {
+        "route": "direct",
+        "min_wait": 0,
+        "max_wait": 2
+      },
+      {
+        "route": "auto_01",
+        "min_wait": 0,
+        "max_wait": 0
+      }
+    ]
+  },
+  "scope": "Each candidate individually checked in bounded Timed Rebeca model. No formal sensor-update protocol or physical robot."
+}
