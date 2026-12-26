@@ -1,0 +1,1 @@
+Future application-specific semantics/interfaces go here only after separate validation. The generic core currently supports the restricted timed point-grid model described in `docs/FORMAL_SCOPE.md`. No robotic, drone, or factory scenario is bundled.

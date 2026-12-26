@@ -1,0 +1,80 @@
+# Counterexample-guided spatial–temporal planning with Timed Rebeca
+
+**Research software · bounded formal model · no robot/case-study code in this repository.**
+
+This repository packages the audited algorithmic core of a counterexample-guided planner into importable Python modules. A candidate is a finite grid route plus an integer wait. Python generates a Timed Rebeca safety model, invokes RMC 2.15, validates the XML result, and derives **route-scoped waiting-time exclusions** from collision counterexamples. A conclusive `satisfied` verdict is required before reporting a verified candidate.
+
+## What the repository contains
+
+```text
+src/rebeca_planner/
+  model.py       # immutable plan/hazard records, timed model generation,
+                 # oracle, trace parsing, learned cuts, candidate search
+  grid.py        # bounded loop-free A*-ordered route enumeration
+  rmc.py         # compile/check RMC models; collisionFree assertion
+  cli.py         # JSON-driven command-line interface
+configs/format_example.json
+specs/           # reserved for future non-robot case study extensions
+scripts/        # small research audit utilities
+tests/          # offline regression tests
+ docs/FORMAL_SCOPE.md
+```
+
+The core is not a generic Timed Rebeca front-end, a ROS node, a simulator, or a code generator for arbitrary autonomous systems. See [formal scope](docs/FORMAL_SCOPE.md) for precise modeling assumptions.
+
+## Installation (Ubuntu, Python 3.10+)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . --no-build-isolation
+python -m unittest discover -s tests -v
+```
+
+RMC runs also need **Java**, **g++**, and a local **RMC 2.15** JAR, which is **not redistributed** here.
+
+## Minimal invocation
+
+`configs/format_example.json` is an intentionally empty, non-case-study input schema. Make a separate input JSON that lists all the modeled timed hazards (integers x,y,start,end), then run:
+
+```bash
+rebeca-plan --input my_environment.json --out results/verified_run \
+   --rmc /absolute/path/to/rmc-2.15.jar --timeout 180
+```
+
+For *software-only* smoke testing without RMC:
+
+```bash
+rebeca-plan --input configs/format_example.json \
+   --out results/oracle_test --oracle-only
+```
+
+This prints `ORACLE_ONLY_NOT_RMC`, **not** a verification certificate.
+
+## API
+
+```python
+from rebeca_planner import Hazard, Case, Candidate, make_candidates
+from rebeca_planner import generate_model, parse_report, learned_cut, run_strategy
+
+case = Case('model_id', 5, (Hazard(2, 2, 2, 4),))
+paths, pool = make_candidates(n=5, k_paths=12, max_wait=4)
+# Pass the case, a candidate and the generated Timed Rebeca model
+# to the RMC backend; see `src/rebeca_planner/cli.py`.
+```
+
+The small API example is **not** included as a case-study experiment.
+
+## Verification evidence and theoretical material
+
+The main function bodies in `model.py` are extracted without semantic edits from the validated Day 10 implementation. The RMC command runner and route enumerator likewise derive from the audited Day 7/12 code. Archived RMC experiment outputs and the full theorem proofs are packaged **separately**; this code-only repository is intentionally clean for sharing.
+
+To reproduce a fresh model-checking result, invoke RMC on your own machine. Tests in GitHub CI only check Python-level consistency; they cannot establish Timed Rebeca/ROS correctness.
+
+## Future study adapters
+
+Place case studies in a separate repository initially, or add later as `case_studies/yahboom/`, `case_studies/drone/`, `case_studies/simulation/` after their assumptions and experimental methods are reviewed. Keep their calibration files and measurement logs out of the generic core.
+
+## Publication, attribution, licensing
+
+Before publishing publicly, add author/affiliation information, a citation file and **an explicit license chosen by the authors**. This package deliberately does not choose a license or claim endorsement by other collaborators. Review model-checker distribution terms separately. See `LICENSE_TO_CHOOSE.md`.

@@ -1,0 +1,7 @@
+{
+  "name": "empty_grid",
+  "grid_size": 5,
+  "max_routes": 12,
+  "max_wait": 4,
+  "hazards": []
+}

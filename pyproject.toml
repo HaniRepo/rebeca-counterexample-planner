@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rebeca-counterexample-planner"
+version = "0.1.0"
+description = "Bounded counterexample-guided spatial-temporal planning with Timed Rebeca"
+requires-python = ">=3.10"
+authors = []
+dependencies = []
+classifiers = [
+ "Programming Language :: Python :: 3",
+ "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+rebeca-plan = "rebeca_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
