@@ -202,3 +202,24 @@ discovery; step through actual generated `.rebeca` sources and diffs, inspect
 the grid, and run fresh RMC checks with state/transition statistics.
 See [instructions and limitations](docs/LOCAL_REBECA_DESKTOP.md).
 Historical counts are labeled **ARCHIVED**, not fresh model checking.
+
+## Experimental multi-wait extension (per-waypoint waiting)
+
+The original, audited single-wait algorithm remains unchanged. The optional
+multi-wait planner chooses a nonnegative integer wait before each movement
+from the second onward. It implements model generation, cumulative timestamps,
+RMC XML witness validation, certified prefix-sum cuts, and exact cost ordering.
+
+See [multi-wait instructions](docs/MULTIWAIT.md) and run:
+
+```bash
+rebeca-multiwait --input examples/multiwait_strict_gain.json \
+  --out results/multiwait_oracle --oracle-only
+xdg-open results/multiwait_oracle/selected_route.svg
+```
+
+This offline result is analytical, **not an RMC certificate**. Run the new
+RMC regression script on a machine with RMC 2.15 before presenting new
+formal-verification results.
+
+![Multi-wait comparison](docs/assets/multiwait_demo.gif)

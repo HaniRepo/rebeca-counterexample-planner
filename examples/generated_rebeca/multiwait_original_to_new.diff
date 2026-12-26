@@ -1,0 +1,22 @@
+--- original_scalar_wait0.rebeca
++++ multiwait_0-4-0.rebeca
+@@ -1,6 +1,6 @@
+-// Day 10 — parametric extension of Day 7's unified nondeterministic model.
+-// CASE multiwait_strict_gain, N=5, route=direct, wait=0.
+-// Only SECOND command has varying ds/da; remaining command intervals fixed 1.
++// Multi-wait extension: w2,...,wn are independent bounded waits.
++// CASE multiwait_strict_gain, N=5, route=direct, wait_vector=[0, 4, 0].
++// Only SECOND command has varying ds/da; later gaps are 1+w_j.
+ // Nondeterminism ?(0,1,2) and ?(0,1) is internal to this ONE model.
+ // TERMINAL LOOP IS INSTANTANEOUS/ZENO: SAFETY ABSTRACTION ONLY.
+ // Collision checks cover each half-open residence [previous move, current move).
+@@ -42,7 +42,8 @@
+         lastMoveTime = now;
+         field.checkPosition(x, y, step, now, prevX, prevY, prevMoveTime);
+         if (step == 1) { sensor.sample(); }
+-        if (step > 1 && step < 4) { self.move(step + 1) after(1); }
++        if (step == 2) { self.move(3) after(5); }
++        if (step == 3) { self.move(4) after(1); }
+     }
+     msgsrv proceed() { self.move(2); }
+     msgsrv checked(int step) {

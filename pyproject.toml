@@ -15,6 +15,7 @@ classifiers = [
 ]
 
 [project.scripts]
+rebeca-multiwait = "rebeca_planner.multiwait_cli:main"
 rebeca-plan = "rebeca_planner.cli:main"
 rebeca-sim = "rebeca_planner.simulation:main"
 

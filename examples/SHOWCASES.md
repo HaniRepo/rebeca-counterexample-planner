@@ -110,3 +110,14 @@ and a finite candidate domain. The theoretical proof assumes adequate timed
 occupancy knowledge and correct model checking. It does not cover arbitrary
 mid-run replanning, moving-obstacle dynamics beyond explicitly enumerated
 occupancy windows, braking distances, or continuous collision safety.
+
+## Inspect the Rebeca source and real RMC statistics side by side
+
+The source-level dashboard is in `examples/formal_evidence/`. It compares the initial no-hazard Rebeca model with the regenerated post-observation model and includes the actual RMC 2.15 `out.xml` evidence, a unified code diff, states/transitions, and a route-specific counterexample-derived exclusion.
+
+```bash
+python -m rebeca_planner.formal_evidence --out results/formal_evidence
+xdg-open results/formal_evidence/index.html
+```
+
+This default mode **reads validated archived RMC evidence**, not a fresh checker invocation. Use `--rmc /path/to/rmc-2.15.jar` to run six new checks and `--compare-rmc` for a fresh naive/guided model-checking benchmark. The moving obstacle case remains a known timed occupancy schedule, not an autonomous moving actor.
