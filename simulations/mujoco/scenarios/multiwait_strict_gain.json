@@ -1,0 +1,8 @@
+{
+  "name": "multiwait_strict_gain_sim",
+  "grid_size": 5,
+  "max_routes": 1,
+  "max_wait": 4,
+  "hazards": [ {"x": 1, "y": 2, "start": 5, "end": 6},
+               {"x": 3, "y": 2, "start": 4, "end": 6} ]
+}

@@ -1,0 +1,49 @@
+{
+  "certified_pruned_candidates": 9,
+  "experiment": "persistent",
+  "formal_checker_mode": "RMC",
+  "limitations": "RMC verifies only bounded discrete point-grid collision safety. MuJoCo is a simplified planar physical proxy, not the Yahboom hardware. Discovery is scripted before departure, not an in-motion sensing proof.",
+  "max_waypoint_error_m": 0.0199,
+  "model_relative_safety_only": true,
+  "physics_experiment_pass": true,
+  "rmc_checks": 4,
+  "selected_path": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "selected_rebeca_sha256": "6f0c82e29913f09cb620bd31ff1c439f75fc856841c47ecf9bc9c1647e21828a",
+  "selected_waits": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "simulation_engine": "MuJoCo"
+}

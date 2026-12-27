@@ -1,0 +1,6 @@
+# Actual experiments and recorded evidence are generated locally.
+results/
+__pycache__/
+*.pyc
+*.log
+.DS_Store

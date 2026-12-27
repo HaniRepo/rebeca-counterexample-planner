@@ -46,6 +46,22 @@ The planner can also be installed on Windows using two approaches:
 
 For installation commands, prerequisites, and troubleshooting, see the **[Windows Installation Guide](docs/INSTALL_WINDOWS.md)**.
 
+<!-- MUJOCO_DEMOS_START -->
+## Physics demonstrations — Timed Rebeca in MuJoCo
+
+See our **actual counterexample-guided Timed Rebeca planner** select a route and waypoint waits, check `collisionFree` using **RMC 2.15**, then execute the accepted plan with a simulated car in **MuJoCo** (no MPC, no RL).
+
+[![Watch the real MuJoCo simulation: temporary obstacle and waypoint wait](simulations/mujoco/media/temporary.gif)](simulations/mujoco/media/temporary.mp4)
+
+| Timed obstacle: **wait** | Persistent obstacle: **detour** | Scripted discovery: **recheck** |
+| :-- | :-- | :-- |
+| [▶ Watch MP4](simulations/mujoco/media/temporary.mp4) | [▶ Watch MP4](simulations/mujoco/media/persistent.mp4) | [▶ Watch MP4](simulations/mujoco/media/discovery.mp4) |
+
+**Run the experiments yourself:** [MuJoCo setup, scenarios, RMC commands and evidence](simulations/mujoco/README.md).
+
+*RMC verifies a bounded discrete model; MuJoCo separately measures movement of a simplified physics proxy. The discovery scenario updates the environment **before departure**, not during robot motion.*
+<!-- MUJOCO_DEMOS_END -->
+
 ## Three demonstration scenarios
 
 | A · Timed hazards and multiple waits | B · Preknown moving timed hazard | C · Obstacle discovery and repair |
