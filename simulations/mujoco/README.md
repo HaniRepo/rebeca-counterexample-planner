@@ -2,7 +2,6 @@
 
 This folder runs the **same counterexample-guided multi-wait planner** used in the main repository. The Python planner generates candidate Timed Rebeca models, checks them using **RMC 2.15**, learns from counterexamples, and selects a safe route and waypoint waits. A small waypoint follower then executes the selected plan in MuJoCo, recording a real simulated trajectory.
 
-**No MPC or reinforcement learning.** The physics scene is a stylized **3-DOF planar proxy with decorative wheels**, *not* a calibrated Yahboom digital twin. The RMC result concerns the bounded, point-grid model; continuous-space behavior and the simulated footprint are evaluated separately.
 
 ## Watch the published demonstrations
 
@@ -86,5 +85,3 @@ If `media/*.mp4` exceeds GitHub's ordinary file-size limit, publish videos throu
 - **Counterexample-guided planner** learns unsafe constraints and changes waiting time or route; the existing planner is imported unchanged.
 - **MuJoCo** integrates the actual motion of the *simplified simulator proxy* and reports waypoint errors, simulated timing and approximate geometric overlaps.
 - **Obstacle discovery** occurs via an injected, pre-departure update, not a sensor-validated live reactive protocol.
-
-No Yahboom hardware, ROS 2 node, MPC, or RL is part of this demonstration.
