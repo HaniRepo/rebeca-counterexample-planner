@@ -49,7 +49,7 @@ For installation commands, prerequisites, and troubleshooting, see the **[Window
 <!-- MUJOCO_DEMOS_START -->
 ## Physics demonstrations — Timed Rebeca in MuJoCo
 
-See our **actual counterexample-guided Timed Rebeca planner** select a route and waypoint waits, check `collisionFree` using **RMC 2.15**, then execute the accepted plan with a simulated car in **MuJoCo** (no MPC, no RL).
+See our **actual counterexample-guided Timed Rebeca planner** select a route and waypoint waits, check `collisionFree` using **RMC 2.15**, then execute the accepted plan with a simulated car in **MuJoCo**.
 
 [![Watch the real MuJoCo simulation: temporary obstacle and waypoint wait](simulations/mujoco/media/temporary.gif)](simulations/mujoco/media/temporary.mp4)
 
