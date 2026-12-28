@@ -71,6 +71,12 @@ See our **actual counterexample-guided Timed Rebeca planner** select a route and
 
 **Example A:** the single-wait subdomain has no safe schedule on the specified route, but the multi-wait vector **`(0, 4, 0)`** is safe in the analytical model. For the generated Timed Rebeca code, changing `w₃` from 0 to 4 changes `after(1)` to **`after(5)`** before movement 3.
 
+
+**Example B — Moving obstacle:** A simulated obstacle moves between different grid cells at predefined time intervals. Each occupied cell is represented as a timed hazard in the Rebeca model. The planner checks whether the robot's route could intersect the moving obstacle under the modeled sensor and actuator delays. If RMC finds a collision, the planner rejects the unsafe candidate and searches for a safer route or waiting schedule.
+
+Unlike Example C, the obstacle's movement schedule is **known before planning**; this example demonstrates temporal collision avoidance, not runtime obstacle discovery.
+
+
 **Example C:** a failed `collisionFree` assertion means **an unsafe candidate was rejected**, not that a physical robot crashed. A later model can be accepted with either a **temporal repair** (extra waiting) or a **spatial repair** (detour).
 
 [**Scenario walkthroughs, example inputs, and expected behavior →**](docs/SCENARIOS_AND_RESULTS.md)
