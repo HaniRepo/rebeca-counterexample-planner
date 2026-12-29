@@ -1,0 +1,8 @@
+property {
+    define {
+        collisionFound = (field.unsafe == true);
+    }
+    Assertion {
+        collisionFree : !collisionFound;
+    }
+}
